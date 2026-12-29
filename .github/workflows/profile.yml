@@ -2,6 +2,7 @@ name: Profile dashboard
 on:
   schedule:
     - cron: '17 3,15 * * *'
+
   workflow_dispatch:
   push:
     branches: [main]
@@ -15,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Generate aggregate SVGs
         env:
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
@@ -33,3 +34,4 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh aggregate profile statistics'
           git push
+
