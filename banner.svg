@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230">
+<defs>
+<linearGradient id="bg"><stop stop-color="#091422"/><stop offset="1" stop-color="#102b49"/></linearGradient>
+<linearGradient id="wave"><stop stop-color="#2677fc"/><stop offset="1" stop-color="#53f8dc"/></linearGradient>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#58ccff" opacity=".24"/></pattern>
+</defs>
+<rect width="960" height="230" rx="20" fill="url(#bg)"/>
+<rect x="520" width="440" height="230" rx="20" fill="url(#dots)"/>
+<g fill="none" stroke="url(#wave)" stroke-width="2">
+<path id="r" d="M552 119 Q617 122 675 65 T790 110 T965 85"/>
+<path opacity="0.96" d="M552 121 Q617 119 675 71 T790 112 T965 82"/><path opacity="0.91" d="M552 123 Q617 116 675 77 T790 114 T965 79"/><path opacity="0.87" d="M552 125 Q617 113 675 83 T790 116 T965 76"/><path opacity="0.82" d="M552 127 Q617 110 675 89 T790 118 T965 73"/><path opacity="0.78" d="M552 129 Q617 107 675 95 T790 120 T965 70"/><path opacity="0.74" d="M552 131 Q617 104 675 101 T790 122 T965 67"/><path opacity="0.69" d="M552 133 Q617 101 675 107 T790 124 T965 64"/><path opacity="0.65" d="M552 135 Q617 98 675 113 T790 126 T965 61"/><path opacity="0.60" d="M552 137 Q617 95 675 119 T790 128 T965 58"/><path opacity="0.56" d="M552 139 Q617 92 675 125 T790 130 T965 55"/><path opacity="0.52" d="M552 141 Q617 89 675 131 T790 132 T965 52"/><path opacity="0.47" d="M552 143 Q617 86 675 137 T790 134 T965 49"/><path opacity="0.43" d="M552 145 Q617 83 675 143 T790 136 T965 46"/><path opacity="0.38" d="M552 147 Q617 80 675 149 T790 138 T965 43"/><path opacity="0.34" d="M552 149 Q617 77 675 155 T790 140 T965 40"/><path opacity="0.30" d="M552 151 Q617 74 675 161 T790 142 T965 37"/><path opacity="0.25" d="M552 153 Q617 71 675 167 T790 144 T965 34"/><path opacity="0.21" d="M552 155 Q617 68 675 173 T790 146 T965 31"/><path opacity="0.16" d="M552 157 Q617 65 675 179 T790 148 T965 28"/><path opacity="0.12" d="M552 159 Q617 62 675 185 T790 150 T965 25"/></g>
+<g font-family="monospace" font-size="17" fill="#53edda">
+<text x="38" y="52">~/vbaldochi   $ whoami</text><rect x="267" y="37" width="10" height="19" fill="#53edda"><animate attributeName="opacity" values="1;1;0;0" dur="1.3s" repeatCount="indefinite"/></rect>
+<text x="35" y="126" font-family="Arial,sans-serif" font-size="55" font-weight="700" fill="#f3f9ff">Vinicius Baldochi</text>
+<text x="38" y="177" font-family="Arial,sans-serif" font-size="22" fill="#bbd7f5">Software developer  /  Infrastructure &amp; automation</text></g></svg>
