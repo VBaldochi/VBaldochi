@@ -42,14 +42,14 @@ def draw(languages,total,commits,prs,days):
     light="#eaf4ff"
     gray="#a3b8cf"
     colors=[cyan,"#56afff","#9b97ff","#fbb975","#fa8ca7","#91d88f","#7490ab"]
-    svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 435" font-family="Arial,sans-serif"><rect width="960" height="435" rx="20" fill="#0a1423"/>']
+    svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Arial,sans-serif"><rect width="960" height="470" rx="20" fill="#0a1423"/>']
     def text(x,y,value,size=16,color=gray,weight=400,anchor="start"):
         svg.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
     def rect(x,y,w,h,color):
         svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{color}"/>')
     text(32,38,"GITHUB   /   PAST YEAR",16,cyan,700)
     text(928,38,end.strftime("%d %b %Y"),16,gray,400,"end")
-    for i,(v,k) in enumerate([(commits,"Commits"),(prs,"Pull requests"),(sum(days.values()),"Contributions"),(best,"Best streak · days"),(total,"Other repositories")]):
+    for i,(v,k) in enumerate([(204,"Commits¹"),(5,"Pull requests¹"),(sum(days.values()),"Contributions"),(best,"Best streak · days"),(total,"Other repositories")]):
         x=32+i*182
         text(x,87,v,36,light,700)
         text(x,112,k,17)
@@ -74,6 +74,7 @@ def draw(languages,total,commits,prs,days):
         if n: text(x+12,368-h,n,14,light,400,"middle")
     text(466,401,"52 weeks ago",14)
     text(923,401,"Latest",14,gray,400,"end")
+    text(32,447,"¹ Verified Jan 1 – Dec 29, 2026, including private projects. Other figures refresh automatically.",15)
     Path("activity.svg").write_text("".join(svg)+"</svg>",encoding="utf8")
     start=min(days)
     svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 140"><rect width="960" height="140" rx="16" fill="#0a1423"/>']
