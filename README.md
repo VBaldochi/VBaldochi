@@ -1,21 +1,32 @@
-![Vinicius Baldochi • Software developer, infrastructure and automation](banner.svg)
+<img width="100%" src="./banner.svg" alt="Vinicius Baldochi • Software developer in Brazil. Monitoring, APIs and field automation.">
 
-I build software for the people who monitor alarms, manage cameras and dispatch field technicians. My work often starts with a practical question — **when a device goes offline, how quickly can the team find out why?**
+**When a camera goes offline, what does the operator need to know first?** I build dashboards that help monitoring teams spot outages and decide when to send a technician. I also develop software that connects quotes, work orders and customer portals.
 
-I work on dashboards that bring device status into one place, APIs that connect monitoring systems and tools that take a service request from an initial quote to a work order.
+### What I work with
 
-### Tools I use
+| | Technologies |
+| :--- | :--- |
+| **Languages** | Python · TypeScript · JavaScript · C# · Kotlin · Java |
+| **Web & mobile** | React · React Native · Tailwind CSS · .NET MAUI |
+| **APIs & data** | FastAPI · Flask · Node.js · PostgreSQL · SQLite |
+| **Infrastructure** | Linux · Windows Server · Hyper-V · MikroTik · WireGuard |
+| **Automation** | PowerShell · GitHub Actions · Docker · Ollama |
 
-![Python, TypeScript, JavaScript, C sharp, React, FastAPI, Node, PostgreSQL, Linux and Git](https://skillicons.dev/icons?i=python,ts,js,cs,react,fastapi,nodejs,postgres,linux,git&theme=dark)
+<img width="100%" src="./activity.svg" alt="GitHub statistics, monthly contributions, language distribution, lines changed and commit times in São Paulo">
 
-I also experiment with local AI models and build network links with MikroTik and WireGuard.
+<details>
+<summary>How I count public and private work</summary>
 
-### Activity across public and private projects
+The dashboard uses the past year of GitHub activity. Monthly bars show the last 12 calendar months, including the current month so far. Streaks count consecutive contribution days within the annual window.
 
-![GitHub activity, commits, pull requests, streak and primary languages](activity.svg)
+Commit counts and line changes cover my commits on the default branches of non-fork repositories I own. The all-time count covers their available history. Pull requests include those I opened in the same projects. GitHub counts contributions separately and may include work in other repositories.
 
-<sub>Each project counts once under its primary language. The profile repository is excluded. Only aggregate statistics are shown.</sub>
+Each classified repository counts once toward its primary language. Code share measures bytes by language across non-fork projects. Both charts and the visibility counts exclude this profile repository. Private project names and code stay out of the charts.
 
-![A moving trail connecting active days over the past year](trail.svg)
+</details>
 
-[Email me](mailto:vbaldochi@hotmail.com) · [Browse my public work](https://github.com/VBaldochi?tab=repositories)
+<img width="100%" src="./trail.svg" alt="Animated 3D contribution map for the last 52 weeks. Taller columns represent more activity.">
+
+[Email me](mailto:vbaldochi@hotmail.com) &nbsp; · &nbsp; [Explore my public projects](https://github.com/VBaldochi?tab=repositories&type=public) &nbsp; · &nbsp; [View dashboard source](https://github.com/VBaldochi/VBaldochi/blob/main/dashboard.py)
+
+<img width="100%" src="./footer.svg" alt="VB • Brazil">
