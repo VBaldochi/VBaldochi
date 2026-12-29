@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['dashboard.py', '.github/workflows/profile.yml']
+    paths: ['dashboard.py', 'translate.py', '.github/workflows/profile.yml']
 permissions:
   contents: write
 concurrency: profile-dashboard
@@ -26,9 +26,11 @@ jobs:
             exit 0
           fi
           python3 dashboard.py
+      - name: Render Brazilian Portuguese charts
+        run: python3 translate.py
       - name: Publish changed charts
         run: |
-          git add activity.svg trail.svg
+          git add activity.svg trail.svg activity-pt.svg trail-pt.svg
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
