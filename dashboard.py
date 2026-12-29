@@ -12,6 +12,33 @@ def query(q,**variables):
     if data.get("errors"): raise RuntimeError("Check profile token permissions")
     return data["data"]["viewer"]
 
+def authored(start):
+    user=query("{viewer{id}}")['id']
+    cursor=None
+    commits=prs=0
+    while True:
+        repos=query("""query($cursor:String,$uid:ID!,$since:GitTimestamp!){viewer{
+          repositories(first:15,after:$cursor,ownerAffiliations:[OWNER],isFork:false){
+            nodes{
+              defaultBranchRef{target{... on Commit{history(first:1,author:{id:$uid},since:$since){totalCount}}}}
+              pullRequests(first:100,orderBy:{field:CREATED_AT,direction:DESC}){
+                nodes{createdAt author{login}} pageInfo{hasNextPage}
+              }
+            } pageInfo{hasNextPage endCursor}
+          }
+        }}""",cursor=cursor,uid=user,since=start+'T00:00:00Z')['repositories']
+        for item in repos['nodes']:
+            branch=item['defaultBranchRef']
+            if branch:
+                commits+=branch['target']['history']['totalCount']
+            requests=item['pullRequests']
+            if requests['pageInfo']['hasNextPage'] and requests['nodes'][-1]['createdAt'][:10]>=start:
+                raise RuntimeError('PR pagination required. Keeping previous charts.')
+            prs+=sum(1 for pr in requests['nodes'] if pr['createdAt'][:10]>=start and (pr['author'] or {}).get('login')=='VBaldochi')
+        if not repos['pageInfo']['hasNextPage']: break
+        cursor=repos['pageInfo']['endCursor']
+    return commits,prs
+
 def collect():
     cursor=None
     languages=Counter()
@@ -28,10 +55,9 @@ def collect():
         if not repos["pageInfo"]["hasNextPage"]: break
         cursor=repos["pageInfo"]["endCursor"]
     if not private: raise RuntimeError("Private metadata unavailable. Keeping previous snapshot.")
-    c=query("""{viewer{contributionsCollection{totalCommitContributions totalPullRequestContributions contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}""")["contributionsCollection"]
+    c=query("""{viewer{contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}""")["contributionsCollection"]
     days={date.fromisoformat(d["date"]):d["contributionCount"] for w in c["contributionCalendar"]["weeks"] for d in w["contributionDays"]}
-    commits=c["totalCommitContributions"]
-    prs=c["totalPullRequestContributions"]
+    commits,prs=authored(min(days).isoformat())
     print(f"Profile totals: {commits} commits, {prs} pull requests, {sum(days.values())} contributions")
     # Reject partial API data while the verified sample is inside the rolling window.
     if min(days) <= date(2026,1,1) and max(days) >= date(2026,12,29):
@@ -49,7 +75,7 @@ def draw(languages,total,commits,prs,days):
     light="#eaf4ff"
     gray="#a3b8cf"
     colors=[cyan,"#56afff","#9b97ff","#fbb975","#fa8ca7","#91d88f","#7490ab"]
-    svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 435" font-family="Arial,sans-serif"><rect width="960" height="435" rx="20" fill="#0a1423"/>']
+    svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="Arial,sans-serif"><rect width="960" height="480" rx="20" fill="#0a1423"/>']
     def text(x,y,value,size=16,color=gray,weight=400,anchor="start"):
         svg.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
     def rect(x,y,w,h,color):
@@ -81,6 +107,8 @@ def draw(languages,total,commits,prs,days):
         if n: text(x+12,368-h,n,14,light,400,"middle")
     text(466,401,"52 weeks ago",14)
     text(923,401,"Latest",14,gray,400,"end")
+    text(32,443,"Commits on default branches and pull requests I authored in my own non-fork repositories.",15)
+    text(32,464,"Contributions follow the GitHub calendar and include private activity.",15)
     Path("activity.svg").write_text("".join(svg)+"</svg>",encoding="utf8")
     start=min(days)
     svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 140"><rect width="960" height="140" rx="16" fill="#0a1423"/>']
